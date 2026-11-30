@@ -305,8 +305,7 @@ void SamModel::buildPromptEncoderCache() {
     const int G = grid_;
     const int num_pos_feats = D / 2;
 
-    // ---- transposed-conv weight repacking ----
-    // Pool subs 1.. are reserved for these (sub 0 is the weight blob itself).
+    // ---- convolution weight repacking ----
     uint32_t sub = 1;
     auto repack = [&](const char* name, int64_t cin, int64_t cout) {
         return repack_conv_transpose2x2(store_.get(name), cin, cout, sub++);
